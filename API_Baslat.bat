@@ -6,8 +6,8 @@ echo   FutbolcuBul API ve MSSQL Sunucusu Baslatiliyor...
 echo ========================================================
 echo.
 echo Sunucu calisirken bu pencereyi kapatmayin.
-echo Web Sitesi: https://localhost:7000 / http://localhost:5000
+echo Web Sitesi: http://localhost:5000 (Swagger)
 echo.
-cd /d "C:\Users\Monster\Desktop\Proje Yönetimi Oyun\FutbolcuBulAPI"
+cd /d "%~dp0FutbolcuBulAPI"
 dotnet run --launch-profile "http"
 pause
