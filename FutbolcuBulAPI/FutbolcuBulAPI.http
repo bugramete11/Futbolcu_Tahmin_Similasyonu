@@ -1,0 +1,91 @@
+@FutbolcuBulAPI_HostAddress = https://localhost:7000
+@FutbolcuBulAPI_HttpAddress = http://localhost:5000
+
+### 1. Tüm Oyuncuları Listele (2026-2027 Sezonu)
+GET {{FutbolcuBulAPI_HostAddress}}/api/oyuncular
+Accept: application/json
+
+###
+
+### 2. İsim / Takım ile Oyuncu Ara (Örn: Salah)
+GET {{FutbolcuBulAPI_HostAddress}}/api/oyuncular?ara=salah
+Accept: application/json
+
+###
+
+### 3. Lige Göre Filtrele (Süper Lig)
+GET {{FutbolcuBulAPI_HostAddress}}/api/oyuncular?lig=Trendyol%20S%C3%BCper%20Lig
+Accept: application/json
+
+###
+
+### 4. Rastgele Gizli Oyuncu Getir (Yeni Oyun Başlatma)
+GET {{FutbolcuBulAPI_HostAddress}}/api/oyuncular/rastgele
+Accept: application/json
+
+###
+
+### 5. ID ile Tek Oyuncu Getir (Örn: 1 - Mohamed Salah)
+GET {{FutbolcuBulAPI_HostAddress}}/api/oyuncular/1
+Accept: application/json
+
+###
+
+### 6. Oyuncu Havuzu İstatistikleri (Lig & Bölge Dağılımı)
+GET {{FutbolcuBulAPI_HostAddress}}/api/oyuncular/istatistik
+Accept: application/json
+
+###
+
+### 7. Tahmin Karşılaştırması Yap (Gizli: 1 Salah, Tahmin: 2 Fabinho)
+POST {{FutbolcuBulAPI_HostAddress}}/api/oyuncular/karsilastir
+Content-Type: application/json
+
+{
+  "gizliOyuncuId": 1,
+  "tahminOyuncuId": 2,
+  "tahminSayisi": 1
+}
+
+###
+
+### 8. CRUD — Yeni Oyuncu Ekle
+POST {{FutbolcuBulAPI_HostAddress}}/api/oyuncular
+Content-Type: application/json
+
+{
+  "ad": "Arda Güler",
+  "uyruk": "🇹🇷 Türkiye",
+  "kita": "Avrupa",
+  "takim": "Real Madrid",
+  "lig": "La Liga",
+  "mevki": "Orta Saha",
+  "mevkiBolgesi": "Orta Saha",
+  "yas": 21,
+  "formaNo": 15
+}
+
+###
+
+### 9. CRUD — Oyuncu Güncelle (Örn: 1 Numaralı Oyuncu)
+PUT {{FutbolcuBulAPI_HostAddress}}/api/oyuncular/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "ad": "Mohamed Salah",
+  "uyruk": "🇪🇬 Mısır",
+  "kita": "Afrika",
+  "takim": "Trabzonspor",
+  "lig": "Trendyol Süper Lig",
+  "mevki": "Sağ Kanat",
+  "mevkiBolgesi": "Hücum",
+  "yas": 34,
+  "formaNo": 11
+}
+
+###
+
+### 10. CRUD — Oyuncu Sil (Test amaçlı son eklenen ID)
+DELETE {{FutbolcuBulAPI_HostAddress}}/api/oyuncular/55
+Accept: application/json
