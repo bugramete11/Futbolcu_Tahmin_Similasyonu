@@ -2,7 +2,7 @@
 
 **Proje Yönetimi ve Sistem Analizi** dersi kapsamında geliştirilen; Wordle mekaniklerine dayalı, **.NET 9 Web API + MSSQL + HTML5/CSS3/Vanilla JS** mimarisine sahip Full-Stack futbolcu tahmin oyunu ve dinamik veri yönetim platformu.
 
-🌐 **Canlı Uygulama:** [futbolcutahmin11.runasp.net](https://futbolcutahmin11.runasp.net)  
+🌐 **Canlı Uygulama:** http://futbolcutahmin11.runasp.net/
 📘 **Canlı API Dokümantasyonu (Swagger UI):** [futbolcutahmin11.runasp.net/swagger](https://futbolcutahmin11.runasp.net/swagger)
 
 ---
