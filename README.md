@@ -30,14 +30,12 @@ Proje yalnızca statik bir ön yüz oyunu değil; arka planda ilişkisel veritab
 
 ## 🛠️ Kullanılan Teknolojiler
 
-| Katman | Teknoloji / Araç | Açıklama |
+| Kategori | Teknoloji / Araç | Kullanım Amacı |
 | :--- | :--- | :--- |
-| **Frontend** | HTML5, CSS3, JavaScript (ES6+) | Asenkron `Fetch API` iletişimi, modern koyu tema tasarım |
-| **Backend** | C# / ASP.NET Core Web API (.NET 9) | RESTful servis mimarisi, CORS yapılandırması |
-| **ORM & Veritabanı** | Entity Framework Core & MSSQL | İlişkisel veri modelleme, Seed Data ve LINQ sorguları |
-| **API Test & Dokümantasyon** | Swagger / OpenAPI (Swashbuckle) | Canlı uç nokta testi ve dinamik veri yönetimi |
-| **Deployment & Versiyon Kontrol** | MonsterASP.NET & Git / GitHub | Bulut sunucu yayını ve kaynak kod yönetimi |
-
+| **Geliştirme Ortamları (IDE)** | **VS Code & Visual Studio** | Ön yüz ve arka yüz kod geliştirme, hata ayıklama |
+| **Programlama ve Arayüz** | **C#, HTML, CSS** | Sunucu tarafı iş mantığı ve modern karanlık arayüz tasarımı |
+| **Veritabanı ve API Testi** | **MSSQL & Swagger** | Oyuncu verilerinin saklanması ve canlı uç nokta testleri |
+| **Yayın ve Versiyon Kontrol** | **MonsterASP.NET & Git / GitHub** | Bulut sunucu yayını ve kaynak kod yönetimi |
 ---
 
 ## 📂 Proje Klasör Mimarisi
