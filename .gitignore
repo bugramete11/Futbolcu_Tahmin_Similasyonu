@@ -1,0 +1,13 @@
+# Visual Studio / .NET geçici derleme dosyaları
+bin/
+obj/
+Publish/
+.vs/
+*.user
+*.suo
+*.cache
+
+# İşletim sistemi & editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/

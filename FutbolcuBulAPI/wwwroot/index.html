@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Futbolcu Tahmin Simülasyonu | 2026-2027 Sezonu</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== 1. HEADER (Oyun Başlığı) ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__left">
+        <div class="header__logo">
+          <span class="logo-ball">⚽</span>
+          <span class="logo-text">Futbolcu<strong>Bul</strong></span>
+        </div>
+        <span class="header__subtitle">Kapsamlı Veritabanı Entegrasyonlu Futbolcu Tahmin Simülasyonu</span>
+        <span class="badge-season">2026-2027 SEZONU</span>
+        <span class="badge-connection" id="connection-badge" title="Backend API ve MSSQL Veritabanı Durumu">
+          <span class="badge-dot"></span>
+          <span class="badge-text">API Kontrol Ediliyor...</span>
+        </span>
+      </div>
+      <div class="header__right">
+        <!-- Taslaktaki Sağ Üst Hap (Pill) Buton -->
+        <div class="header__pill-group">
+          <button class="pill-btn" id="btn-new-game" title="Yeni Gizli Oyuncu ile Oyunu Yeniden Başlat">
+            <span class="pill-btn__icon">🔄</span>
+            <span class="pill-btn__text">Yeni Oyun</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 2. 3-KOLONLU ANA YAPI (Sayfa Taslağına Birebir Uygun) ===== -->
+  <div class="app-layout">
+
+    <!-- ── SOL KOLON (İpuçları & Nasıl Oynanır) ── -->
+    <aside class="col-side col-left">
+
+      <!-- Kutu 1: İpuçları Alanı (Dinamik Kademeli Sistem) -->
+      <section class="panel-box panel-hints" aria-labelledby="hints-title">
+        <div class="panel-box__header">
+          <div class="panel-box__title-wrap">
+            <span class="panel-icon">💡</span>
+            <h2 class="panel-box__title" id="hints-title">İpuçları Alanı</h2>
+          </div>
+          <span class="panel-badge" id="hints-badge">Dinamik</span>
+        </div>
+        <div class="panel-box__body">
+          <p class="panel-desc">Tahmin yaptıkça gizli futbolcuya ait yeni ipuçları kilitleri açılır:</p>
+
+          <div class="clue-list">
+            <!-- İpucu 1: Oyuncunun Ligi -->
+            <div class="clue-item is-unlocked" id="clue-league">
+              <div class="clue-item__header">
+                <span class="clue-item__icon">🏆</span>
+                <span class="clue-item__label">Oyuncunun Ligi</span>
+                <span class="clue-status unlocked">Açık</span>
+              </div>
+              <div class="clue-item__val" id="clue-league-val">Yükleniyor...</div>
+            </div>
+
+            <!-- İpucu 2: Kıta / Federasyon -->
+            <div class="clue-item" id="clue-continent">
+              <div class="clue-item__header">
+                <span class="clue-item__icon">🌍</span>
+                <span class="clue-item__label">Kıta / Uyruk Bölgesi</span>
+                <span class="clue-status" id="clue-continent-status">🔒 2. Tahminde</span>
+              </div>
+              <div class="clue-item__val blur" id="clue-continent-val">???</div>
+            </div>
+
+            <!-- İpucu 3: Mevki Bölgesi -->
+            <div class="clue-item" id="clue-position">
+              <div class="clue-item__header">
+                <span class="clue-item__icon">📋</span>
+                <span class="clue-item__label">Mevki Bölgesi</span>
+                <span class="clue-status" id="clue-position-status">🔒 4. Tahminde</span>
+              </div>
+              <div class="clue-item__val blur" id="clue-position-val">???</div>
+            </div>
+
+            <!-- İpucu 4: Yaş Aralığı -->
+            <div class="clue-item" id="clue-age-range">
+              <div class="clue-item__header">
+                <span class="clue-item__icon">🎂</span>
+                <span class="clue-item__label">Yaş Aralığı</span>
+                <span class="clue-status" id="clue-age-status">🔒 6. Tahminde</span>
+              </div>
+              <div class="clue-item__val blur" id="clue-age-val">???</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kutu 2: Nasıl Oynanır (Kurallar) -->
+      <section class="panel-box panel-rules" aria-labelledby="rules-title">
+        <div class="panel-box__header">
+          <div class="panel-box__title-wrap">
+            <span class="panel-icon">📖</span>
+            <h2 class="panel-box__title" id="rules-title">Nasıl Oynanır?</h2>
+          </div>
+          <span class="panel-badge">Kurallar</span>
+        </div>
+        <div class="panel-box__body">
+          <ol class="rules-steps">
+            <li>
+              <strong>Oyuncu Seçin:</strong> Arama kutusuna futbolcunun adını yazıp 2026-27 kadrolarından seçin.
+            </li>
+            <li>
+              <strong>Geri Bildirimi İnceleyin:</strong> Her tahminde 5 kriter (Uyruk, Takım, Mevki, Yaş, Forma No) analiz edilir.
+            </li>
+          </ol>
+
+          <div class="rule-feedback-guide">
+            <div class="rf-row">
+              <span class="rf-badge rf-badge--green">Yeşil</span>
+              <span>Birebir tam eşleşme</span>
+            </div>
+            <div class="rf-row">
+              <span class="rf-badge rf-badge--gray">Gri</span>
+              <span>Eşleşme yok (Yanlış)</span>
+            </div>
+            <div class="rf-row">
+              <span class="rf-badge rf-badge--amber">Sarı ↑</span>
+              <span>Gizli oyuncunun değeri daha büyük</span>
+            </div>
+            <div class="rf-row">
+              <span class="rf-badge rf-badge--blue">Mavi ↓</span>
+              <span>Gizli oyuncunun değeri daha küçük</span>
+            </div>
+          </div>
+
+          <div class="rules-note">
+            ⚡ Toplam <strong>8 tahmin hakkınız</strong> vardır. Sayacı ve ipuçlarını dikkatle takip edin!
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ── ORTA KOLON (Gizli Futbolcu Görseli + Arama Çubuğu + Tahmin Tablosu) ── -->
+    <main class="col-main">
+
+      <!-- Merkez Kutu: Gizli Futbolcu Görseli ve Arama Çubuğu Alanı -->
+      <section class="panel-box panel-hero">
+
+        <!-- 1. Gizli Futbolcu Görsel Kartı (Soru İşareti Alanı) -->
+        <div class="mystery-card" id="mystery-card">
+          <div class="mystery-card__glow"></div>
+          <div class="mystery-card__badge">2026-2027 SEZONU</div>
+
+          <div class="mystery-avatar" id="mystery-avatar">
+            <div class="mystery-avatar__inner">
+              <span class="mystery-mark" id="mystery-mark">?</span>
+              <div class="mystery-pulse"></div>
+            </div>
+          </div>
+
+          <div class="mystery-info">
+            <h1 class="mystery-title" id="mystery-title">Gizli Futbolcu Kim?</h1>
+            <p class="mystery-subtitle" id="mystery-subtitle">
+              Süper Lig & Avrupa'nın 5 Büyük Ligi arasından seçilen gizli oyuncuyu bulun
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Arama Çubuğu Alanı -->
+        <div class="search-container">
+          <label for="search-input" class="search-label">
+            <span>Futbolcu Tahmini Yapın</span>
+            <span class="search-counter-hint">Kalan Hak: <strong id="search-hint-count">8</strong></span>
+          </label>
+
+          <div class="search-wrapper">
+            <div class="search-bar">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                id="search-input"
+                class="search-input"
+                placeholder="Futbolcu adı yazın... (örn: Salah, Wirtz, Vlahovic, Osimhen, Mbappé)"
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="autocomplete-list"
+              />
+              <button class="btn-submit-guess" id="btn-guess" disabled>
+                <span>Tahmin Et</span>
+                <span class="btn-arrow">➔</span>
+              </button>
+            </div>
+
+            <!-- Autocomplete Açılır Listesi -->
+            <ul class="autocomplete-list hidden" id="autocomplete-list" role="listbox" aria-label="Futbolcu önerileri"></ul>
+          </div>
+        </div>
+
+        <!-- 3. Dinamik Geri Bildirim Izgarası (5 Kriter) -->
+        <div class="feedback-container">
+          <div class="grid-table-header">
+            <div class="th-cell th-player">Oyuncu</div>
+            <div class="th-cell">🌍 Uyruk</div>
+            <div class="th-cell">🏟️ Takım</div>
+            <div class="th-cell">📋 Mevki</div>
+            <div class="th-cell">🎂 Yaş</div>
+            <div class="th-cell">#️⃣ Forma No</div>
+          </div>
+
+          <div class="guess-grid" id="guess-grid" aria-live="polite">
+            <div class="empty-placeholder" id="empty-state">
+              <div class="empty-icon-ring">⚽</div>
+              <p class="empty-title">Henüz tahmin yapmadınız</p>
+              <p class="empty-desc">Yukarıdaki arama kutusundan bir futbolcu seçerek ilk tahmininizi yapın.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ── SAĞ KOLON (Tahmin Sayacı & Geçmiş Tahminler) ── -->
+    <aside class="col-side col-right">
+
+      <!-- Kutu 1: Tahmin Sayacı -->
+      <section class="panel-box panel-counter" aria-labelledby="counter-title">
+        <div class="panel-box__header">
+          <div class="panel-box__title-wrap">
+            <span class="panel-icon">🎯</span>
+            <h2 class="panel-box__title" id="counter-title">Tahmin Sayacı</h2>
+          </div>
+          <span class="panel-badge">Kalan Hak: 8</span>
+        </div>
+        <div class="panel-box__body">
+          <div class="counter-display">
+            <div class="counter-circle">
+              <span class="counter-number" id="remaining-count">8</span>
+              <span class="counter-unit">HAK KALDI</span>
+            </div>
+          </div>
+
+          <!-- 8 Kademeli Hak İlerleme Barı -->
+          <div class="attempts-track">
+            <div class="attempts-slots" id="attempts-slots">
+              <span class="slot is-active" title="1. Hak"></span>
+              <span class="slot is-active" title="2. Hak"></span>
+              <span class="slot is-active" title="3. Hak"></span>
+              <span class="slot is-active" title="4. Hak"></span>
+              <span class="slot is-active" title="5. Hak"></span>
+              <span class="slot is-active" title="6. Hak"></span>
+              <span class="slot is-active" title="7. Hak"></span>
+              <span class="slot is-active" title="8. Hak"></span>
+            </div>
+            <div class="attempts-status-text" id="attempts-status-text">
+              8 tahmin hakkınızdan <strong>8</strong>'i kullanılabilir
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kutu 2: Geçmiş Tahminler (Liste) -->
+      <section class="panel-box panel-history" aria-labelledby="history-title">
+        <div class="panel-box__header">
+          <div class="panel-box__title-wrap">
+            <span class="panel-icon">📜</span>
+            <h2 class="panel-box__title" id="history-title">Geçmiş Tahminler</h2>
+          </div>
+          <span class="panel-badge" id="history-count-badge">0 / 8</span>
+        </div>
+        <div class="panel-box__body">
+          <div class="history-list" id="history-list">
+            <div class="history-empty" id="history-empty">
+              <span>📋</span>
+              <p>Geçmiş tahminler burada özet liste olarak sıralanacaktır.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+  </div>
+
+  <!-- ===== OYUN SONU MODAL ===== -->
+  <div class="modal-overlay hidden" id="game-over-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-celebrate-icon" id="go-result-icon">🎉</div>
+      <h2 class="modal-card__title" id="go-title">Tebrikler!</h2>
+      <p class="modal-card__desc" id="go-message">Gizli futbolcuyu başarıyla tahmin ettiniz!</p>
+
+      <!-- Ortaya Çıkan Oyuncu Kartı -->
+      <div class="revealed-card">
+        <div class="revealed-card__avatar" id="player-avatar">👤</div>
+        <div class="revealed-card__body">
+          <h3 class="revealed-name" id="player-name">—</h3>
+          <div class="revealed-tags">
+            <span class="rtag" id="player-team">—</span>
+            <span class="rtag" id="player-league">—</span>
+            <span class="rtag" id="player-pos">—</span>
+          </div>
+          <div class="revealed-details">
+            <span>🌍 <span id="player-nationality">—</span></span>
+            <span>🎂 <span id="player-age">—</span> Yaş</span>
+            <span>#️⃣ No: <strong id="player-no">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- İstatistikler -->
+      <div class="modal-stats">
+        <div class="mstat">
+          <span class="mstat__val" id="stat-guesses">1</span>
+          <span class="mstat__lbl">Tahmin Sayısı</span>
+        </div>
+        <div class="mstat">
+          <span class="mstat__val" id="stat-remaining">7</span>
+          <span class="mstat__lbl">Kalan Hak</span>
+        </div>
+      </div>
+
+      <button class="btn-modal-restart" id="btn-play-again">
+        🔄 Yeni Gizli Oyuncu ile Başla
+      </button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
