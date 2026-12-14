@@ -82,4 +82,4 @@ Futbolcu_Tahmin_Similasyonu/
 
 ## 👨‍💻 Geliştirici
 
-* **Buğra Mete** — GitHub: [@bugramete11](https://github.com/bugramete11)
+* **Buğra Mete TURA ** — GitHub: [@bugramete11](https://github.com/bugramete11)
