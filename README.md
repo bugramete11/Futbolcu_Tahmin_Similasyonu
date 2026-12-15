@@ -1,6 +1,6 @@
 # ⚽ FutbolcuBul — 2026-2027 Sezonu Futbolcu Tahmin Simülasyonu
 
-**Proje Yönetimi ve Sistem Analizi** dersi kapsamında geliştirilen; Wordle mekaniklerine dayalı, **.NET 9 Web API + MSSQL + HTML5/CSS3/Vanilla JS** mimarisine sahip Full-Stack futbolcu tahmin oyunu ve dinamik veri yönetim platformu.
+**Proje Yönetimi ve Sistem Analizi** dersi kapsamında geliştirilen; Wordle mekaniklerine dayalı, ** Web API + MSSQL + HTML5/CSS3/ JS** mimarisine sahip Full-Stack futbolcu tahmin oyunu ve dinamik veri yönetim platformu.
 
 🌐 **Canlı Uygulama:** http://futbolcutahmin11.runasp.net/
 
